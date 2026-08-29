@@ -1,0 +1,12 @@
+services:
+  date-site:
+    build: .
+    image: date-web-site
+    container_name: date-web-site
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    # Секреты берутся из файла .env (BOT_TOKEN, CHAT_ID).
+    # Файл .env НЕ попадает в образ, но подставляется в контейнер при запуске.
+    env_file:
+      - .env

@@ -1,0 +1,248 @@
+:root {
+  --pink: #ff7aa2;
+  --pink-deep: #ff4f80;
+  --pink-soft: #ffd7e4;
+  --cream: #fff6f9;
+  --text: #4a2b3a;
+  --muted: #9b7684;
+  --card-bg: rgba(255, 255, 255, 0.86);
+  --radius: 22px;
+  --shadow: 0 20px 60px rgba(255, 100, 140, 0.22);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #ffe4ee 0%, #fff1f6 40%, #ffe9f4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Плавающие сердечки на фоне */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.hearts span {
+  position: absolute;
+  bottom: -40px;
+  font-size: 20px;
+  opacity: 0;
+  animation: float-up linear infinite;
+}
+@keyframes float-up {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: .8; }
+  90%  { opacity: .5; }
+  100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 34px 30px 30px;
+  animation: pop-in .6s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+@keyframes pop-in {
+  from { transform: translateY(20px) scale(.98); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.head { text-align: center; margin-bottom: 26px; }
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+  background: var(--pink-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+h1 {
+  font-family: 'Comfortaa', cursive;
+  font-size: clamp(26px, 6vw, 36px);
+  margin: 0 0 8px;
+  color: var(--pink-deep);
+  line-height: 1.15;
+}
+.subtitle { margin: 0; color: var(--muted); font-size: 16px; }
+
+.field { margin-bottom: 22px; }
+.field > label {
+  display: block;
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.opt { font-weight: 600; color: var(--muted); font-size: 13px; }
+.hint { margin: -4px 0 12px; font-size: 13px; color: var(--muted); }
+
+input[type="text"],
+input[type="date"],
+textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--pink-soft);
+  border-radius: 14px;
+  padding: 13px 15px;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px rgba(255, 122, 162, 0.18);
+}
+textarea { resize: vertical; }
+
+/* Чипсы (одиночный выбор) */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--pink-soft);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform .12s, background .2s, border-color .2s, color .2s;
+}
+.chip:hover { transform: translateY(-2px); border-color: var(--pink); }
+.chip.selected {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+
+/* Карточки направлений (мультивыбор) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.dcard {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--pink-soft);
+  border-radius: 16px;
+  padding: 16px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  transition: transform .12s, border-color .2s, box-shadow .2s, background .2s;
+}
+.dcard .emoji { font-size: 26px; }
+.dcard:hover { transform: translateY(-3px); border-color: var(--pink); box-shadow: 0 8px 20px rgba(255,100,140,.15); }
+.dcard.selected {
+  border-color: var(--pink-deep);
+  background: linear-gradient(160deg, #fff, #ffe9f1);
+  box-shadow: 0 8px 22px rgba(255, 79, 128, 0.25);
+}
+.dcard.selected::after {
+  content: '💗';
+  position: absolute;
+}
+
+.submit {
+  width: 100%;
+  font-family: 'Comfortaa', cursive;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  margin-top: 6px;
+  box-shadow: 0 10px 26px rgba(255, 79, 128, 0.4);
+  transition: transform .15s, box-shadow .2s, opacity .2s;
+}
+.submit:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255, 79, 128, 0.5); }
+.submit:active { transform: translateY(0); }
+.submit:disabled { opacity: .6; cursor: default; transform: none; }
+
+.error {
+  color: var(--pink-deep);
+  font-weight: 700;
+  text-align: center;
+  margin: 12px 0 0;
+  min-height: 20px;
+  font-size: 14px;
+}
+
+/* Экран успеха */
+.success-overlay[hidden] { display: none; }
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 228, 238, 0.85);
+  backdrop-filter: blur(6px);
+  animation: fade-in .4s both;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.success-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 40px 34px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  max-width: 380px;
+  animation: pop-in .5s cubic-bezier(.2,.9,.3,1.3) both;
+}
+.big-heart { font-size: 70px; animation: beat 1s ease-in-out infinite; }
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  50% { transform: scale(.95); }
+}
+.success-card h2 {
+  font-family: 'Comfortaa', cursive;
+  color: var(--pink-deep);
+  margin: 10px 0 8px;
+}
+.success-card p { color: var(--muted); margin: 0; font-size: 16px; }
+
+@media (max-width: 420px) {
+  .card { padding: 26px 18px 22px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+}

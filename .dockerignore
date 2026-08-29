@@ -1,0 +1,13 @@
+# Секреты — НИКОГДА не попадают в образ (передаём через env при запуске)
+.env
+
+# Мусор и лишнее
+.git
+.gitignore
+.idea
+node_modules
+*.log
+.DS_Store
+README.md
+docker-compose.yml
+Dockerfile

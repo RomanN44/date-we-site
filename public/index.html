@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff7aa2" />
+  <title>Анкета идеального свидания 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <main class="card">
+    <header class="head">
+      <div class="badge">только для тебя</div>
+      <h1>Твоё идеальное свидание</h1>
+      <p class="subtitle">Заполни эту маленькую анкету — а остальное я беру на себя ✨</p>
+    </header>
+
+    <form id="date-form" novalidate>
+      <!-- Имя -->
+      <section class="field">
+        <label for="name">Как тебя записать? <span class="opt">(по желанию)</span></label>
+        <input type="text" id="name" name="name" placeholder="Например: моя любимая 💗" maxlength="60" />
+      </section>
+
+      <!-- Когда -->
+      <section class="field">
+        <label for="date">Когда бы ты хотела? <span class="opt">(выбери дату)</span></label>
+        <input type="date" id="date" name="date" />
+      </section>
+
+      <section class="field">
+        <label>В какое время суток?</label>
+        <div class="chips" data-group="time">
+          <button type="button" class="chip" data-value="morning">☀️ Утро</button>
+          <button type="button" class="chip" data-value="day">🌤️ День</button>
+          <button type="button" class="chip" data-value="evening">🌇 Вечер</button>
+          <button type="button" class="chip" data-value="night">🌙 Ночь</button>
+          <button type="button" class="chip" data-value="any">🤷‍♀️ Не важно</button>
+        </div>
+      </section>
+
+      <!-- Направление -->
+      <section class="field">
+        <label>Куда тянет? <span class="opt">(можно несколько)</span></label>
+        <p class="hint">Если нет конкретной идеи — просто выбери настроение, и я придумаю 💡</p>
+        <div class="cards" data-group="directions">
+          <button type="button" class="dcard" data-value="romantic"><span class="emoji">💕</span><span>Романтическое</span></button>
+          <button type="button" class="dcard" data-value="active"><span class="emoji">⚡</span><span>Активное / спорт</span></button>
+          <button type="button" class="dcard" data-value="food"><span class="emoji">🍽️</span><span>Вкусно поесть</span></button>
+          <button type="button" class="dcard" data-value="culture"><span class="emoji">🎭</span><span>Культурное</span></button>
+          <button type="button" class="dcard" data-value="nature"><span class="emoji">🌲</span><span>Природа / приключение</span></button>
+          <button type="button" class="dcard" data-value="cozy"><span class="emoji">🏠</span><span>Уютно дома</span></button>
+          <button type="button" class="dcard" data-value="party"><span class="emoji">🎉</span><span>Тусовка / ночь</span></button>
+          <button type="button" class="dcard" data-value="surprise"><span class="emoji">✨</span><span>Сюрприз, доверяю тебе</span></button>
+        </div>
+      </section>
+
+      <!-- Настроение -->
+      <section class="field">
+        <label>Какой темп настроения?</label>
+        <div class="chips" data-group="mood">
+          <button type="button" class="chip" data-value="Спокойно и уютно">🕯️ Спокойно</button>
+          <button type="button" class="chip" data-value="Золотая середина">⚖️ Серединка</button>
+          <button type="button" class="chip" data-value="Ярко и активно">🔥 Ярко</button>
+        </div>
+      </section>
+
+      <!-- Пожелания -->
+      <section class="field">
+        <label for="idea">Особые пожелания или конкретная идея <span class="opt">(если есть)</span></label>
+        <textarea id="idea" name="idea" rows="3" maxlength="1000" placeholder="Например: хочу в тот новый ресторан на крыше / прогулку под дождём / что-то с сюрпризом..."></textarea>
+      </section>
+
+      <section class="field">
+        <label for="avoid">А чего точно не хочется? <span class="opt">(по желанию)</span></label>
+        <textarea id="avoid" name="avoid" rows="2" maxlength="500" placeholder="Например: только не шумные клубы / не люблю аттракционы..."></textarea>
+      </section>
+
+      <button type="submit" class="submit" id="submit-btn">
+        <span class="submit-text">Отправить ему 💌</span>
+      </button>
+      <p class="error" id="error-msg" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Экран успеха -->
+  <div class="success-overlay" id="success" hidden>
+    <div class="success-card">
+      <div class="big-heart">💖</div>
+      <h2>Готово!</h2>
+      <p>Анкета улетела. Теперь жди — тебя ждёт что-то особенное 😌</p>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
