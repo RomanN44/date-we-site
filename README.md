@@ -40,7 +40,37 @@
 
 ---
 
-## Деплой на свой VPS
+## Деплой через Docker (рекомендую)
+
+1. Скопируй проект на сервер, установи Docker.
+2. Создай на сервере файл `.env` с реальными `BOT_TOKEN` и `CHAT_ID`
+   (в образ он НЕ попадает, подставляется при запуске).
+3. Запусти:
+   ```bash
+   docker compose up -d --build
+   ```
+   Сайт поднимется на порту 3000, будет сам перезапускаться после сбоев и ребута сервера.
+
+Полезные команды:
+```bash
+docker compose logs -f        # смотреть логи
+docker compose restart        # перезапустить
+docker compose down           # остановить и удалить контейнер
+docker compose up -d --build  # применить изменения кода
+```
+
+Без compose, вручную:
+```bash
+docker build -t date-web-site .
+docker run -d --name date-web-site --restart unless-stopped \
+  -p 3000:3000 --env-file .env date-web-site
+```
+
+Дальше поставь nginx + HTTPS (см. раздел ниже про сертификат).
+
+---
+
+## Деплой на свой VPS (без Docker)
 
 1. Скопируй проект на сервер (git clone или scp).
 2. Установи Node.js на сервере.
